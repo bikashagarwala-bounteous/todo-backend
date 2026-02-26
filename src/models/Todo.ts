@@ -1,0 +1,19 @@
+import { Schema, model, Document } from "mongoose";
+
+export interface ITodo extends Document {
+  title: string;
+  description?: string;
+  completed: boolean;
+  createdAt: Date;
+}
+
+const TodoSchema = new Schema<ITodo>(
+  {
+    title: { type: String, required: true },
+    description: { type: String },
+    completed: { type: Boolean, default: false },
+  },
+  { timestamps: true },
+);
+
+export default model<ITodo>("Todo", TodoSchema);
